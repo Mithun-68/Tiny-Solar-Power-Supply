@@ -5,6 +5,8 @@ In daylight, a small solar panel charges a single 1.2 V NiMH cell.
 When the panel voltage falls, a boost converter uses the battery to power
 a low-current load.
 
+**Project status:** Schematic and PCB layout complete. Hardware untested.
+
 ![Top 3D Render of the PCB in KiCad](assets/3D_render_top.png)
 <sub><i>Top-side 3D render of the Tiny Solar Power Supply showing component placement and the battery, solar panel, output, and on/off headers.</i></sub>
 
