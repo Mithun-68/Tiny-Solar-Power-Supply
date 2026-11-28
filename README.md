@@ -6,6 +6,7 @@ When the panel voltage falls, a boost converter uses the battery to power
 a low-current load.
 
 ![Top 3D Render of the PCB in KiCad](assets/3D_render_top.png)
+<sub><i>Top-side 3D render of the Tiny Solar Power Supply showing component placement and the battery, solar panel, output, and on/off headers.</i></sub>
 
 ## Circuit & Hardware Overview
 
@@ -34,8 +35,11 @@ a low-current load.
 ## Schematic and layout
 
 ![Schematic showing the solar input, battery, and boost converter](assets/schematic.png)
-![Two-layer PCB layout](assets/PCB_layout.png)
+<sub><i>The solar panel charges a 1.2 V NiMH cell in daylight. When the panel voltage falls, the boost converter turns on and supplies a regulated 3.3 V output.</i></sub>
+![Two-layer PCB layout](assets/PCB_layout.png)<br>
+<sub><i>PCB layout showing the copper traces connecting the boost converter, inductor, diode, and output capacitor.</i></sub>
 ![Bottom 3D Render of the PCB](assets/3D_render_bottom.png)
+<sub><i>Bottom-side 3D render of the Tiny Solar Power Supply</i></sub>
 
 ## Acknowledgements & Course Credit
 
