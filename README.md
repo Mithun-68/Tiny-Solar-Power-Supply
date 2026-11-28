@@ -1,54 +1,62 @@
 # Tiny Solar Power Supply (KiCad 10)
 
-A compact switching voltage regulator PCB designed in **KiCad 10** for solar and battery-backed low-power loads, adapted from Clemens Valens's Elektor design as part of the **PCB Design with KiCad** course by **Peter Dalmaris** on Udemy.
+A two-layer PCB for a solar-powered supply with a nominal 3.3 V output.
+In daylight, a small solar panel charges a single 1.2 V NiMH cell.
+When the panel voltage falls, a boost converter uses the battery to power
+a low-current load.
 
----
+![Top 3D Render of the PCB in KiCad](assets/3D_render_top.png)
 
-## 📸 3D Renders & Layout
+## Circuit & Hardware Overview
 
-### Schematic
-![Schematic](assets/schematic.png)
+- **Daylight operation.** The solar panel at J4 charges the 1.2 V NiMH cell
+  at J2 through Schottky diode D2 (SS14). D2 also blocks reverse current
+  from the battery into the panel. When the panel voltage is high enough,
+  MOSFET Q1 (2N7002) pulls the regulator’s shutdown pin low, disabling
+  boost operation.
 
-### Top & Bottom 3D Views
-![Top 3D Render](assets/3D_render_top.png)
-![Bottom 3D Render](assets/3D_render_bottom.png)
+- **Low-light operation.** As the panel voltage falls, R4 (1 MΩ) pulls
+  Q1’s gate low and Q1 turns off. With J3 closed, R3 (10 kΩ) pulls the
+  shutdown pin high, enabling U1 (AP3015AKTR-G1). The converter uses
+  L1 (10 µH) and Schottky diode D1 (SS14) to boost the battery voltage
+  and supply the load at J1.
 
-### PCB Layout
-![PCB Layout](assets/PCB_layout.png)
+- **Output voltage and filtering.** R1 (1 MΩ) and R2 (604 kΩ) set the
+  output voltage. With the regulator’s typical 1.23 V feedback reference,
+  the calculated output is 3.27 V, giving a nominal 3.3 V design target.
+  C1 (4.7 µF) filters the input, C2 (22 µF) filters the output, and
+  C3 (10 pF) is connected across R1.
 
----
+- **Manual control.** Opening the ON/OFF switch at J3 disconnects the
+  battery from the boost converter. The panel can still charge the
+  battery through D2 while the switch is open.
+  
+## Schematic and layout
 
-## 🛠️ Circuit & Hardware Overview
-
-* **Switching Voltage Regulator (`U1` – AP3015AKTR-G1):** Steps up input power through a `10 µH` inductor (`L1`, `ASPI-0630LR-100M-T15`) and Schottky rectifier (`D1`, `SS14`) to generate `OUT_P`.
-* **Feedback & Filtering:** Uses a `1 MOhm` (`R1`) and `604 kOhm` (`R2`) feedback network with `C3` (`10 pF`, 50V, X7R, 0805) and output capacitor `C2` (`22 µF`, 10V, X7R, 1206), plus `C1` (`4.7 µF`, 50V, X7R, 0805) on the input rail.
-* **Solar, Battery & Switch Control:** Features 2-pin headers for `SOLAR` (`J4`), `BAT` (`J2`), and `OUT` (`J1`), an `SS14` diode (`D2`) between `SOLAR_P` and `BAT_P`, a `2N7002` N-channel MOSFET (`Q1`) with `R3` (`10 kOhm`) and `R4` (`1 MOhm`), and an `ON/OFF` switch (`J3`).
-* **Custom Libraries & Git Setup:** Keeps project symbol/footprint libraries under `Libraries/` and uses `.gitattributes` to manage KiCad files cleanly across commits.
-
----
+![Schematic showing the solar input, battery, and boost converter](assets/schematic.png)
+![Two-layer PCB layout](assets/PCB_layout.png)
+![Bottom 3D Render of the PCB](assets/3D_render_bottom.png)
 
 ## Acknowledgements & Course Credit
 
-This project was built following the **PCB Design with KiCad by Peter Dalmaris** course on Udemy, based on the original concept by Clemens Valens for Elektor and redesigned in KiCad 10. 
+Clemens Valens designed the original *Tiny Solar Supply* circuit for Elektor’s *Circuit Special 2023*. I captured the schematic and routed the two-layer PCB in KiCad 10 as part of Peter Dalmaris’s *PCB Design with KiCad* course.
 
-**Key skills practiced:**
-* Schematic capture and footprint assignment in KiCad 10.0.
-* Routing 2-layer PCB stackups.
-* Setting up custom Net Classes for power rails.
-* Managing EDA files and PCB branch merges using Git and GitHub Desktop.
+## Key Skills Practiced
 
----
+* Captured the reference schematic and assigned component footprints in KiCad 10.
+* Placed the components, configured power net classes, and routed the two-layer PCB.
+* Managed project libraries and tracked design revisions with Git and GitHub Desktop.
 
-**Designed by Mithun**
+## Repository Contents
 
----
+| Path | Contents |
+| --- | --- |
+| `Libraries/` | Project-specific symbols and footprints |
+| `Tiny Solar Power Supply/` | KiCad project, schematic, and board layout |
+| `assets/` | Schematic, layout images, and 3D renders |
+| `220321-01.pdf` | Elektor reference article, *Tiny Solar Supply* |
 
-## 📁 Repository Structure
+## References
 
-```text
-├── Libraries/                  # Project symbol/footprint libraries
-├── Tiny Solar Power Supply/    # KiCad 10 schematic and PCB files
-├── assets/                     # Schematic, PCB Layout, and 3D Views
-├── 220321-01.pdf               # Reference design document
-├── .gitattributes              # Git attributes configuration for KiCad files
-└── README.md
+- [Original project — Tiny Solar Supply, Elektor Labs](https://www.elektormagazine.com/labs/tiny-solar-supply)
+- [AP3015/A boost converter datasheet — Diodes Incorporated](https://www.diodes.com/datasheet/download/AP3015.pdf)
